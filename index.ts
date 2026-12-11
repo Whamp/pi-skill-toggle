@@ -744,8 +744,10 @@ class SkillToggleComponent {
 			return;
 		}
 
-		// 'd' or Ctrl+D toggles full disable (enabled/hidden <-> disabled)
-		if (data === "d" || matchesKey(data, "ctrl+d")) {
+		// Alt+D toggles full disable (enabled/hidden <-> disabled)
+		// Note: plain 'd' must NOT trigger this, or it would fire while typing a search query.
+		// Note: Ctrl+D is not usable here — it's bound to app.exit in pi.
+		if (matchesKey(data, "alt+d")) {
 			const skill = this.filtered[this.selected];
 			if (skill) {
 				const currentMode = this.getEffectiveMode(skill);
@@ -916,7 +918,7 @@ class SkillToggleComponent {
 		lines.push(emptyRow());
 
 		// Footer hints
-		const baseHints = `${italic("↑↓")} navigate  ${italic("enter/space")} hide  ${italic("d")} disable  ${italic("ctrl+s")} save  ${italic("esc")} cancel`;
+		const baseHints = `${italic("↑↓")} navigate  ${italic("enter/space")} hide  ${italic("alt+d")} disable  ${italic("ctrl+s")} save  ${italic("esc")} cancel`;
 		lines.push(row(hint(baseHints)));
 		
 		// Legend for markers
