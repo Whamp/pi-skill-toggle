@@ -28,7 +28,7 @@ This opens an interactive overlay where you can:
 - **Navigate** with ↑/↓ arrows
 - **Filter** by typing
 - **Enter/Space** - Toggle between enabled ↔ hidden
-- **d** - Toggle full disable (enabled ↔ disabled)
+- **Alt+D** - Toggle full disable (enabled ↔ disabled)
 - **Ctrl+S** - Save changes
 - **Esc** - Cancel
 
